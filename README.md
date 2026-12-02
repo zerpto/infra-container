@@ -114,8 +114,8 @@ every build.
 ## CI
 
 [.github/workflows/release.yaml](.github/workflows/release.yaml) publishes both images when a GitHub release is
-published, as `ghcr.io/<owner>/baseimg-builder` and `ghcr.io/<owner>/baseimg-runtime`, for `linux/amd64` only.
-The tag must be a version (`v1.2.3`): the images are
+published, as `ghcr.io/<owner>/baseimg-builder` and `ghcr.io/<owner>/baseimg-runtime`, for `linux/amd64` and `linux/arm64`
+(each built on a runner of its own kind, as emulating one is far too slow, then joined under one tag). The tag must be a version (`v1.2.3`): the images are
 tagged `1.2.3`, `1.2` and `latest`; a pre-release gets only its own version. It needs no secret. Give the service
 repositories read access to the packages, and have their builds pass the names as `BUILDER_IMAGE` and `RUNTIME_IMAGE`
 (for example `ghcr.io/<owner>/baseimg-builder:1.0`).
